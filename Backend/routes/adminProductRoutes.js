@@ -8,6 +8,7 @@ const StockMovement = require("../models/stockMovementModel");
 const requireAdmin = require("../middleware/adminMiddleware");
 const { getProductSizes, getVariants } = require("../utils/productRules");
 const { schemas, validateBody } = require("../validators/requestValidation");
+const { isCloudinaryConfigured } = require("../config/cloudinary");
 
 const router = express.Router();
 router.use(requireAdmin);
@@ -48,6 +49,8 @@ const productPayload = (p) => ({
 const withCategory = (query) => query.populate("category", "name isDeleted");
 
 const imageExists = async (url) => {
+  if (isCloudinaryImage(url)) return true;
+  if (!IMAGE_RE.test(url)) return false;
   try {
     await fs.promises.access(path.join(__dirname, "..", url));
     return true;
@@ -55,6 +58,20 @@ const imageExists = async (url) => {
     return false;
   }
 };
+
+function isCloudinaryImage(value) {
+  if (!isCloudinaryConfigured() || typeof value !== "string") return false;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "https:" &&
+      parsed.hostname === "res.cloudinary.com" &&
+      parsed.pathname.startsWith(`/${process.env.CLOUDINARY_CLOUD_NAME}/image/upload/`);
+  } catch {
+    return false;
+  }
+}
+
+const isValidImageUrl = (value) => IMAGE_RE.test(value) || isCloudinaryImage(value);
 
 const roundMoney = (n) => Math.round(n * 100) / 100;
 
@@ -132,7 +149,7 @@ async function readProduct(body = {}) {
   if (!Array.isArray(images) || images.length < 1 || images.length > MAX_IMAGES) {
     return { error: `Add 1 to ${MAX_IMAGES} images.` };
   }
-  if (new Set(images).size !== images.length || !images.every((i) => typeof i === "string" && IMAGE_RE.test(i))) {
+  if (new Set(images).size !== images.length || !images.every((i) => typeof i === "string" && isValidImageUrl(i))) {
     return { error: "One of the images is not valid. Upload it again." };
   }
   for (const url of images) {

@@ -4,6 +4,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import AdminLayout from "../../layouts/AdminLayout";
 import useAdmin from "../../hooks/useAdmin";
 import { adminApi } from "../../services/adminApi";
+import { imageUrl } from "../../utils/shopUtils";
 import "./AdminUI.css";
 import "./AdminProductForm.css";
 
@@ -619,7 +620,7 @@ export default function AdminProductForm() {
                 <ul className="pf-images">
                   {form.images.map((url, index) => (
                     <li key={url} className="pf-image">
-                      <img src={`${API_URL}${url}`} alt={index === 0 ? "Cover" : `Image ${index + 1}`} />
+                      <img src={imageUrl(url)} alt={index === 0 ? "Cover" : `Image ${index + 1}`} />
                       <p className="pf-image__label">{index === 0 ? "Cover" : `Image ${index + 1}`}</p>
                       <div className="pf-image__actions">
                         {index > 0 && (

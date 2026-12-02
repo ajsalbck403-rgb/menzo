@@ -13,6 +13,7 @@
   "type": "commonjs",
   "dependencies": {
     "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.9",
@@ -25,6 +26,7 @@
     "nodemailer": "^10.3.1",
     "pdfkit": "^0.21.0",
     "razorpay": "^2.9.8",
+    "streamifier": "^0.1.1",
     "zod": "^4.6.7"
   }
 }

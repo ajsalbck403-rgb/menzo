@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import AdminLayout from "../../layouts/AdminLayout";
 import useAdmin from "../../hooks/useAdmin";
 import { adminApi } from "../../services/adminApi";
+import { imageUrl } from "../../utils/shopUtils";
 import "./AdminUI.css";
 import "./AdminProducts.css";
 
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
 const PAGE_SIZE = 8;
 const LOW_STOCK = 10;
 
@@ -284,7 +284,7 @@ export default function AdminProducts() {
                       <td>
                         <div className="adm-product">
                           {p.images[0] ? (
-                            <img className="adm-thumb" src={`${API_URL}${p.images[0]}`} alt="" />
+                            <img className="adm-thumb" src={imageUrl(p.images[0])} alt={p.name} />
                           ) : (
                             <span className="adm-thumb adm-thumb--empty" />
                           )}
