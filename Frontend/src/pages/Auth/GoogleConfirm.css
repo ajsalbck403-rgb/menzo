@@ -1,0 +1,71 @@
+.gconf {
+  display: flex;
+  flex-direction: column;
+}
+
+.gconf__tag {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+  padding: 4px 10px 4px 8px;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #4d4f48;
+  background: #efece4;
+  border-radius: 999px;
+}
+
+.gconf__account {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--menzo-line);
+}
+
+.gconf__avatar {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.gconf__avatar--text {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2f4b8a;
+  background: #e6ecf8;
+}
+
+.gconf__name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.gconf__email {
+  margin: 0;
+  font-size: 11px;
+  color: var(--menzo-olive);
+  overflow-wrap: anywhere;
+}
+
+.gconf__note {
+  margin: 4px 0 20px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--menzo-olive);
+}
+
+.gconf__cancel {
+  margin-top: 10px;
+  border-color: var(--menzo-line);
+  font-size: 10px;
+}

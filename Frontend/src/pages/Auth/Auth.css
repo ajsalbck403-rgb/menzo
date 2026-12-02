@@ -1,0 +1,190 @@
+/* Extra styles for the auth pages. Base styles come from ../Login/Login.css */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Back link */
+.auth__back {
+  align-self: flex-start;
+  margin: 0 0 56px;
+  padding: 0;
+  font: inherit;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--menzo-olive);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.auth__back:hover {
+  color: var(--menzo-black);
+}
+
+.auth__back--tight {
+  margin: -16px 0 20px;
+}
+
+/* Field extras */
+.field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.field__req {
+  font-size: 10px;
+  color: var(--menzo-olive);
+}
+
+.field__hint {
+  font-size: 11px;
+  color: var(--menzo-olive);
+}
+
+.auth__agree {
+  margin: 4px 0 18px;
+  font-size: 11px;
+  align-items: flex-start;
+}
+
+.auth__agree .check__box {
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.auth__agree-error {
+  margin: -10px 0 14px;
+}
+
+/* Success messages */
+.auth__success {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2f4a2b;
+  background: #eef3ea;
+  border: 1px solid #cfdcc8;
+}
+
+.auth__success-text {
+  font-size: 12px;
+  color: #2f4a2b;
+}
+
+/* OTP boxes */
+.otp {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+
+.otp input {
+  width: 48px;
+  height: 52px;
+  padding: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--menzo-black);
+  background: #fff;
+  border: 1px solid var(--menzo-line);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.otp input:focus {
+  border-color: var(--menzo-black);
+}
+
+.otp--error input {
+  border-color: var(--menzo-error);
+}
+
+.auth__msg {
+  margin-bottom: 10px;
+}
+
+.auth__resend {
+  margin: 0 0 22px;
+  font-size: 11px;
+  color: var(--menzo-olive);
+}
+
+.auth__resend strong {
+  font-weight: 600;
+  color: var(--menzo-black);
+}
+
+.auth__link-btn {
+  padding: 0;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Password strength */
+.strength {
+  margin-bottom: 18px;
+}
+
+.strength__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.strength__bars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.strength__bar {
+  height: 3px;
+  background: var(--menzo-line);
+  transition: background 0.2s;
+}
+
+.strength__bar.on {
+  background: var(--menzo-black);
+}
+
+.rules {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--menzo-olive);
+}
+
+.rules li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rules li.ok {
+  color: var(--menzo-black);
+}
+
+/* Footer on forgot/reset pages */
+.auth__footer {
+  margin-top: 64px;
+  padding-top: 16px;
+  font-size: 10px;
+  color: var(--menzo-olive);
+  border-top: 1px solid var(--menzo-line);
+}

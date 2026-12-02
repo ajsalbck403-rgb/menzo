@@ -1,0 +1,321 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap");
+
+:root {
+  --menzo-black: #171717;
+  --menzo-offwhite: #f8f7f3;
+  --menzo-beige: #c8b79e;
+  --menzo-olive: #73776b;
+  --menzo-error: #a63d2f;
+  --menzo-line: #dedbd2;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+}
+
+.login {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  background: var(--menzo-offwhite);
+  color: var(--menzo-black);
+  font-family: var(--font-body);
+}
+
+
+.login__hero {
+    position: sticky;
+  top: 0;
+  height: 100vh;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  color: #fff;
+  background:
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.72) 100%),
+    url("/images/login-hero.jpg") center top / cover no-repeat,
+    linear-gradient(160deg, var(--menzo-beige), var(--menzo-olive));
+}
+
+.login__hero-logo {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: 0.22em;
+}
+
+.login__hero-copy h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.05;
+}
+
+.login__hero-copy p {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 14px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+
+.login__panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+}
+
+.login__form {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+
+.login__logo {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  margin-bottom: 28px;
+}
+
+.login__form h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.1;
+}
+
+.login__sub {
+  margin: 0 0 28px;
+  font-size: 13px;
+  color: var(--menzo-olive);
+}
+
+.login__alert {
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--menzo-error);
+  background: #fbefec;
+  border: 1px solid #ecc9c2;
+}
+
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.field__label {
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.field input[type="email"],
+.field input[type="password"],
+.field input[type="text"] {
+  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--menzo-black);
+  background: #fff;
+  border: 1px solid var(--menzo-line);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.field input::placeholder {
+  color: #9a9a94;
+}
+
+.field input:focus {
+  border-color: var(--menzo-black);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--menzo-error);
+}
+
+.field__error {
+  font-size: 12px;
+  color: var(--menzo-error);
+}
+
+.field__password {
+  position: relative;
+}
+
+.field__password input {
+  padding-right: 44px;
+}
+
+.field__toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--menzo-olive);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.field__toggle:hover {
+  color: var(--menzo-black);
+}
+
+
+.login__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 2px 0 20px;
+  font-size: 11px;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.check input {
+  position: absolute;
+  opacity: 0;
+}
+
+.check__box {
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  border: 1px solid var(--menzo-olive);
+  display: grid;
+  place-items: center;
+}
+
+.check input:checked + .check__box {
+  background: var(--menzo-black);
+  border-color: var(--menzo-black);
+}
+
+.check input:checked + .check__box::after {
+  content: "";
+  width: 7px;
+  height: 4px;
+  border-left: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  transform: translateY(-1px) rotate(-45deg);
+}
+
+.check input:focus-visible + .check__box,
+.btn:focus-visible,
+.field__toggle:focus-visible,
+.login__link:focus-visible {
+  outline: 2px solid var(--menzo-beige);
+  outline-offset: 2px;
+}
+
+.login__link {
+  color: var(--menzo-black);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+.btn {
+  height: 44px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid var(--menzo-black);
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+
+.btn--solid {
+  color: var(--menzo-offwhite);
+  background: var(--menzo-black);
+}
+
+.btn--solid:hover:not(:disabled) {
+  background: #2e2e2e;
+}
+
+.btn--solid:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--outline {
+  color: var(--menzo-black);
+  background: transparent;
+  border-color: var(--menzo-olive);
+}
+
+.btn--outline:hover {
+  background: #fff;
+  border-color: var(--menzo-black);
+}
+
+.login__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 11px;
+  color: var(--menzo-olive);
+}
+
+.login__divider::before,
+.login__divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--menzo-line);
+}
+
+.login__foot {
+  margin: 20px 0 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--menzo-olive);
+}
+
+.login__foot .login__link {
+  color: var(--menzo-black);
+  font-weight: 500;
+}
+
+
+@media (max-width: 860px) {
+  .login {
+    grid-template-columns: 1fr;
+  }
+  .login__hero {
+    display: none;
+  }
+  .login__panel {
+    padding: 40px 20px;
+  }
+}
+.field input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: #171717;
+}

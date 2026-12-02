@@ -1,0 +1,7 @@
+.adm-toast { position: fixed; z-index: 100; top: 20px; right: 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; width: min(390px, calc(100vw - 32px)); padding: 16px 18px; color: #fff; background: #171717; border-left: 4px solid #c8b79e; box-shadow: 0 12px 32px #0003; animation: adm-toast-in .2s ease-out; }
+.adm-toast strong { display: block; margin-bottom: 4px; font-size: 13px; }
+.adm-toast p { margin: 0; color: #e2dfd8; font-size: 12px; line-height: 1.5; }
+.adm-toast > button { align-self: start; padding: 0; color: inherit; background: none; border: 0; font-size: 20px; line-height: 1; }
+.adm-toast .adm-toast__action { grid-column: 1 / -1; justify-self: start; padding: 6px 0 0; color: #d7c4a8; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; text-decoration: underline; }
+@keyframes adm-toast-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .adm-toast { top: 12px; right: 12px; } }

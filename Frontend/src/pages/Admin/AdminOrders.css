@@ -1,0 +1,55 @@
+.adm-orders-page,.adm-order-detail { min-width:0 }
+.adm-page .adm-head { margin-bottom:24px }
+.adm-page .adm-head h1 { font-size:40px }
+.adm-page .adm-head p { color:var(--muted);font-size:12px }
+.adm-page > .adm-notice { margin-bottom:16px }
+.adm-page .adm-table input[type="number"] { width:76px;height:38px;padding:0 8px;border:1px solid var(--line);font:inherit }
+.adm-page .adm-table button { margin:3px;padding:8px 12px;background:#fff;border:1px solid var(--ink);font:inherit;font-size:11px }
+.adm-page .adm-table button:hover { background:#f3f1ea }
+.adm-page .adm-table td p { margin:5px 0;color:var(--muted);font-size:11px }
+.adm-orders-page .adm-head { margin-bottom:24px }
+.adm-orders-page .adm-head h1,.adm-order-detail .adm-head h1 { font-size:40px }
+.adm-orders-page .adm-head p { color:var(--muted);font-size:12px }
+.adm-orders-page .adm-filters { margin-bottom:22px }
+.adm-orders-page .adm-table td > strong { display:block }
+.adm-orders-page .adm-row-actions { min-width:140px }
+.adm-orders-page .adm-row-actions button,.adm-orders-page .adm-row-actions a { white-space:nowrap }
+.adm-back { display:inline-block;margin-bottom:18px;color:var(--muted);font-size:12px }
+.adm-back:hover { color:var(--ink);text-decoration:underline }
+.adm-order-grid { display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start }
+.adm-order-main,.adm-order-side { display:grid;gap:20px;min-width:0 }
+.adm-order-main > .adm-card,.adm-order-side > .adm-card { padding:22px;background:var(--card);border:1px solid var(--line) }
+.adm-order-main h2,.adm-order-side h2 { margin:0 0 18px;font-family:var(--display);font-size:24px;font-weight:500 }
+.adm-return-management { margin-bottom:24px;padding:22px;border-left:4px solid #c58a2b;scroll-margin-top:24px }
+.adm-return-management__head { display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px }
+.adm-return-management__head h2 { margin:4px 0 0;font-family:var(--display);font-size:26px;font-weight:500 }
+.adm-return-management__head .adm-cell-sub { margin:0;text-transform:uppercase;letter-spacing:.12em }
+.adm-return-reason { display:grid;gap:5px;margin:0 0 20px;padding:14px;background:#f7f5ef }
+.adm-return-reason strong { font-size:11px }
+.adm-return-reason span { color:var(--muted);font-size:13px }
+.adm-return-management .adm-tracking { max-width:820px;margin-top:18px }
+.adm-return-management .adm-tracking h3 { margin:0;font-size:16px;font-weight:600 }
+.adm-return-management .adm-tracking__row { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.adm-return-actions { display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:4px }
+.adm-return-actions .adm-btn { min-height:40px;margin:0;justify-self:auto }
+.adm-return-management > .adm-btn { display:block;min-height:40px;margin:12px 0 8px }
+.adm-return-link { margin:14px 0 0 }
+.adm-return-link a { text-decoration:underline }
+.adm-order-totals { display:grid;gap:10px;margin:18px 22px 0 auto;max-width:360px }
+.adm-order-totals div,.adm-order-side .adm-card p { display:flex;justify-content:space-between;gap:10px }
+.adm-order-totals dt { color:var(--muted) }
+.adm-order-totals dd { margin:0 }
+.adm-order-totals .is-total { padding-top:10px;border-top:1px solid var(--line);font-weight:700 }
+.adm-order-side .adm-card { display:grid;gap:12px }
+.adm-order-side label,.adm-tracking label { display:grid;gap:7px;font-size:12px }
+.adm-order-side select,.adm-tracking input { width:100%;height:42px;padding:0 11px;border:1px solid var(--line);background:#fff;font:inherit }
+.adm-order-side .adm-btn { width:100% }
+.adm-order-side .adm-cell-sub { line-height:1.5 }
+.adm-order-side .adm-card p { margin:0;color:var(--muted) }
+.adm-order-side .adm-card p strong { color:var(--ink);font-weight:500 }
+.adm-order-side .adm-card small { font-size:9px;letter-spacing:.13em;color:var(--muted) }
+.adm-tracking { display:grid;gap:14px }
+.adm-tracking__row { display:grid;grid-template-columns:1fr 1fr;gap:16px }
+.adm-tracking .adm-btn { justify-self:start }
+@media(max-width:1000px){.adm-order-grid{grid-template-columns:1fr}.adm-order-side{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.adm-tracking__row,.adm-order-side{grid-template-columns:1fr}.adm-orders-page .adm-filters{flex-direction:column}.adm-orders-page .adm-select{width:100%}.adm-orders-page .adm-head h1,.adm-order-detail .adm-head h1{font-size:34px}}

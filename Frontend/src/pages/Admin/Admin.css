@@ -1,0 +1,219 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600&display=swap");
+
+/* "ADMIN" tag shown next to the logo on the admin login page */
+.login__admin-tag {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 2px 6px;
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  border: 1px solid currentColor;
+}
+
+/* ---------- Admin shell ---------- */
+.adm {
+  --ink: #171717;
+  --paper: #f8f7f3;
+  --card: #ffffff;
+  --line: #e6e2d8;
+  --muted: #73776b;
+  --beige: #c8b79e;
+  --error: #a63d2f;
+  --ok: #2f6b3b;
+  --display: "Cormorant Garamond", Georgia, serif;
+
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: "DM Sans", system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+.adm *,
+.adm *::before,
+.adm *::after {
+  box-sizing: border-box;
+}
+
+.adm a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.adm h1,
+.adm h2,
+.adm h3,
+.adm p {
+  margin: 0;
+}
+
+.adm button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.adm-state {
+  min-height: 60vh;
+  display: grid;
+  place-items: center;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: #73776b;
+}
+
+/* ---------- Sidebar ---------- */
+.adm-side {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 16px 20px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+}
+
+.adm-brand {
+  padding: 0 12px 28px;
+}
+
+.adm-brand__logo {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+}
+
+.adm-brand__sub {
+  margin-top: 2px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.adm-nav__item {
+  display: block;
+  width: 100%;
+  padding: 11px 12px;
+  font-size: 13px;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+}
+
+.adm-nav__item:hover {
+  background: #f3f1ea;
+}
+
+.adm-nav__item.is-active {
+  color: #ffffff;
+  background: var(--ink);
+}
+
+.adm-nav__item.is-soon {
+  color: #9a9a92;
+  cursor: default;
+}
+
+.adm-nav__item.is-soon:hover {
+  background: none;
+}
+
+.adm-side__foot {
+  margin-top: auto;
+  padding: 0 4px;
+}
+
+.adm-side__user {
+  margin-bottom: 8px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Main area ---------- */
+.adm-main {
+  min-width: 0;
+  padding: 32px 36px 56px;
+}
+
+.adm-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.adm-head h1 {
+  font-family: var(--display);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.adm-head p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.adm-head__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-empty {
+  padding: 48px 24px;
+  text-align: center;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px dashed var(--line);
+}
+
+@media (max-width: 900px) {
+  .adm {
+    grid-template-columns: 1fr;
+  }
+
+  .adm-side {
+    position: static;
+    height: auto;
+    padding: 16px;
+  }
+
+  .adm-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .adm-nav__item {
+    width: auto;
+  }
+
+  .adm-side__foot {
+    margin-top: 12px;
+  }
+
+  .adm-main {
+    padding: 20px 16px 40px;
+  }
+}

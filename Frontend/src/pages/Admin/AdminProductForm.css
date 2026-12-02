@@ -1,0 +1,300 @@
+/* Add / edit product form. Shared pieces come from AdminUI.css */
+
+.adm .pf-back {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm .pf-back:hover {
+  color: var(--ink);
+}
+
+.adm .pf-head-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.adm .pf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+  align-items: start;
+}
+
+.adm .pf-card {
+  padding: 22px 24px;
+  margin-bottom: 16px;
+}
+
+.adm .pf-card h2 {
+  margin-bottom: 16px;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.adm .pf-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.adm .pf-stock {
+  max-width: 50%;
+  margin-top: 16px;
+}
+
+.adm .pf-link {
+  text-decoration: underline;
+}
+
+.adm .pf-section-hint {
+  margin-bottom: 12px;
+}
+
+/* ---------- Images ---------- */
+.adm .pf-drop {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 28px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--muted);
+  background: #fbfaf6;
+  border: 1px dashed #c9c4b6;
+  cursor: pointer;
+}
+
+.adm .pf-drop strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.adm .pf-drop:hover,
+.adm .pf-drop.is-dragging,
+.adm .pf-drop:focus-within {
+  border-color: var(--ink);
+  background: #f4f1e9;
+}
+
+/* Hidden but still reachable with the keyboard */
+.adm .pf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.adm .pf-images-err {
+  margin-top: 10px;
+}
+
+.adm .pf-images {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adm .pf-image img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #e7e3d9;
+}
+
+.adm .pf-image__label {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.adm .pf-image__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 2px;
+}
+
+.adm .pf-image__actions button {
+  padding: 0;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+}
+
+.adm .pf-image__actions button:hover {
+  color: var(--ink);
+}
+
+/* ---------- Highlights ---------- */
+.adm .pf-highlights {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.adm .pf-highlight {
+  display: flex;
+  gap: 10px;
+}
+
+.adm .pf-highlight input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  outline: none;
+}
+
+.adm .pf-highlight input:focus {
+  border-color: var(--ink);
+}
+
+.adm .pf-add {
+  margin-top: 4px;
+}
+
+/* ---------- Side column ---------- */
+.adm .pf-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.adm .pf-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  background: #cfcabd;
+  border: 0;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+
+.adm .pf-switch span {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+
+.adm .pf-switch.is-on {
+  background: var(--ink);
+}
+
+.adm .pf-switch.is-on span {
+  transform: translateX(20px);
+}
+
+.adm .pf-summary {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+.adm .pf-summary div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.adm .pf-summary dt {
+  color: var(--muted);
+}
+
+.adm .pf-summary dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.adm .pf-save {
+  width: 100%;
+}
+
+/* ---------- Crop dialog ---------- */
+.adm .adm-modal.pf-modal {
+  max-width: 560px;
+}
+
+.adm .pf-crop {
+  position: relative;
+  height: min(55vh, 400px);
+  background: #1c1c1c;
+}
+
+.adm .pf-zoom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm .pf-zoom input {
+  flex: 1;
+  accent-color: #171717;
+}
+
+@media (max-width: 1000px) {
+  .adm .pf-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .adm .pf-row {
+    grid-template-columns: 1fr;
+  }
+
+  .adm .pf-stock {
+    max-width: none;
+  }
+
+  .adm .pf-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .adm .pf-head-actions {
+    flex-direction: column;
+  }
+}
+.pf-variants { display: grid; gap: 8px; }
+.pf-variant { display: grid; grid-template-columns: 95px minmax(120px, 1fr) 100px auto; align-items: center; gap: 8px; }
+.pf-variant input, .pf-variant select { min-width: 0; height: 38px; padding: 7px 9px; border: 1px solid var(--line); background: #fff; font: inherit; }
+@media (max-width: 650px) { .pf-variant { grid-template-columns: 1fr 1fr; } }

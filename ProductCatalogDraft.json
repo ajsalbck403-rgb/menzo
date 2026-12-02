@@ -1,0 +1,356 @@
+[
+  {
+    "name": "Cathedral Wing Graphic Long-Sleeve",
+    "description": "An oversized white long-sleeve top with a dramatic black cathedral and wing illustration for a bold gothic streetwear look.",
+    "category": "T-shirt",
+    "price": 1199,
+    "stock": 12,
+    "images": [
+      "/uploads/products/6140e9485f804eff98314fc28e8d5f12.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Monochrome Tribal Oversized Tee",
+    "description": "A relaxed white oversized tee featuring a striking black tribal graphic across the back, easy to style with everyday streetwear.",
+    "category": "T-shirt",
+    "price": 799,
+    "stock": 18,
+    "images": [
+      "/uploads/products/2fe56546ddf142eb9da2c4148fb803ef.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Crimson Tribal Back-Print Tee",
+    "description": "A clean white oversized tee finished with a vivid red tribal back graphic that adds a bold statement to casual outfits.",
+    "category": "T-shirt",
+    "price": 899,
+    "stock": 15,
+    "images": [
+      "/uploads/products/fbcd1839e2184559b018f63cd7f54c94.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Idea Bloom Graphic Tee",
+    "description": "A black oversized tee with a colorful ornamental neckline graphic and a distinctive creative streetwear feel.",
+    "category": "T-shirt",
+    "price": 749,
+    "stock": 20,
+    "images": [
+      "/uploads/products/4a0357b2a19d47feb45e3b98b735dfe5.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Burgundy Motion Graphic Sweatshirt",
+    "description": "A burgundy crew-neck sweatshirt with flowing cream graphics across the sleeves and body for a standout layered look.",
+    "category": "T-shirt",
+    "price": 1599,
+    "stock": 8,
+    "images": [
+      "/uploads/products/ea5f80acd113426f9b05e08e46ae44ee.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Off-White Flame Graphic Tee",
+    "description": "An off-white tee with bold black flame artwork wrapping across the lower body and sleeves for an expressive streetwear style.",
+    "category": "T-shirt",
+    "price": 849,
+    "stock": 16,
+    "images": [
+      "/uploads/products/9b4070030b5f41a8b110f1e553334d4b.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Burgundy Pinstripe Long-Sleeve Shirt",
+    "description": "A burgundy button-front shirt with fine vertical pinstripes and a relaxed shape, suited to smart-casual everyday outfits.",
+    "category": "Shirt",
+    "price": 1099,
+    "stock": 10,
+    "images": [
+      "/uploads/products/808ed89f5e2c4ccbabf7e13001bf1966.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Imperial Dragon Print Shirt",
+    "description": "A cream button-front shirt with an ornate navy and gold dragon-inspired print across the front and sleeves.",
+    "category": "Shirt",
+    "price": 1699,
+    "stock": 7,
+    "images": [
+      "/uploads/products/c0767e3ff0c64c76b50d6c945ad01edd.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Crimson Smoke Graphic Shirt",
+    "description": "A long-sleeve button-front shirt with dramatic red, black, and pale abstract artwork for a distinctive statement outfit.",
+    "category": "Shirt",
+    "price": 1499,
+    "stock": 9,
+    "images": [
+      "/uploads/products/30815002b89f459fae5c8fe4721b33a1.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Crimson Paisley Heritage Shirt",
+    "description": "A red long-sleeve button-front shirt covered in an intricate dark paisley pattern with a classic collar.",
+    "category": "Shirt",
+    "price": 1399,
+    "stock": 11,
+    "images": [
+      "/uploads/products/af839dbece2046cba8c8871803db811f.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Neon Artwork Short-Sleeve Shirt",
+    "description": "A black short-sleeve button-up shirt decorated with colorful graphic artwork, designed to stand out as a statement layer.",
+    "category": "Shirt",
+    "price": 1299,
+    "stock": 14,
+    "images": [
+      "/uploads/products/ccbc3378054448289d093df4edd8a634.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "After-Dark Butterfly Print Shirt",
+    "description": "A black short-sleeve shirt featuring a vivid red and blue butterfly pattern for a bold evening streetwear look.",
+    "category": "Shirt",
+    "price": 1199,
+    "stock": 13,
+    "images": [
+      "/uploads/products/9aa0e9b1ac5b406b8488a230ac122868.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Racing Patch Contrast-Trim Shirt",
+    "description": "A black short-sleeve button-front shirt with sporty red and yellow contrast trim and embroidered-style graphic patches.",
+    "category": "Shirt",
+    "price": 1149,
+    "stock": 12,
+    "images": [
+      "/uploads/products/df071c86700b48a8935dee12218c5fa3.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Rose Garden Layered Shirt",
+    "description": "A dark short-sleeve floral overshirt with an all-over red and cream rose print, shown layered over a simple tee.",
+    "category": "Shirt",
+    "price": 1249,
+    "stock": 10,
+    "images": [
+      "/uploads/products/33a60c1524bd4d639b2812006598b93f.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "City Break Wave Color-Block Shirt",
+    "description": "An oversized short-sleeve button-up with black and grey color blocking, flowing wave graphics, and a New York-inspired detail.",
+    "category": "Shirt",
+    "price": 999,
+    "stock": 16,
+    "images": [
+      "/uploads/products/7318b73fe25a4bb6b9385bbfc0a61c39.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Bandana Yoke Denim Overshirt",
+    "description": "A black button-front denim-style overshirt with contrasting bandana-pattern chest panels for a layered casual look.",
+    "category": "Shirt",
+    "price": 1499,
+    "stock": 8,
+    "images": [
+      "/uploads/products/71d1252e2d1c436e973304ea26061717.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Burgundy Flame Zip-Up Jacket",
+    "description": "Burgundy PU-leather-look zip jacket with flame embroidery. Streetwear fit ke saath daily outfits ko bold touch do. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 2499,
+    "stock": 10,
+    "images": [
+      "/uploads/products/8cab4e6a90b6e4f170ebf978939ad7be.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Built Craft Cropped Flame Jacket",
+    "description": "Cream aur red cropped zip jacket, BUILT CRAFT lettering aur flame graphic ke saath. Trendy streetwear look ke liye perfect. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 1999,
+    "stock": 10,
+    "images": [
+      "/uploads/products/f361a0618858cefb7e384ba4739c76cb.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Pink Flame Spider Zip Shirt",
+    "description": "Pink cropped zip-front shirt with bold spider and flame artwork. Apne casual fit ko standout banao. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 1499,
+    "stock": 10,
+    "images": [
+      "/uploads/products/f67354023a18d6f26f82f68c4968f057.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Brown Wave Color-Block Track Jacket",
+    "description": "Brown-beige zip-up jacket with contrast wave panels and a sporty collar. Easy everyday street style. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 1799,
+    "stock": 10,
+    "images": [
+      "/uploads/products/f89f8c89c3a796fbe936839fb75d60aa.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Two-Tone Denim Overshirt",
+    "description": "Brown aur black contrast denim overshirt with a button front and relaxed short sleeves. Jeans ke saath easy pairing. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 1399,
+    "stock": 10,
+    "images": [
+      "/uploads/products/35c2441c2c2eb92ec51974420f3b3c58.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  },
+  {
+    "name": "Black Flame Embroidered PU Jacket",
+    "description": "Black PU-leather-look jacket with white flame embroidery and a full zip. Bold streetwear layer for cooler days. Available sizes: S, M, L.",
+    "highlights": [
+      "Available sizes: S, M, L",
+      "Sizes S, M, L checkout se select kar sakte ho."
+    ],
+    "category": "Shirt",
+    "price": 2499,
+    "stock": 10,
+    "images": [
+      "/uploads/products/cba28a3b095ab640e536ec1c6ae55cf9.jpg"
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L"
+    ]
+  }
+]

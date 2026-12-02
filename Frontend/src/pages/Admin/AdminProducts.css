@@ -1,0 +1,35 @@
+/* Product table extras. Everything else comes from AdminUI.css */
+
+.adm .adm-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm .adm-thumb {
+  flex-shrink: 0;
+  width: 44px;
+  height: 56px;
+  object-fit: cover;
+  background: #e7e3d9;
+}
+
+.adm .adm-thumb--empty {
+  display: block;
+}
+
+.adm .adm-strike {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.adm .adm-stock-num {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.adm .adm-cell-sub {
+  display: block;
+}

@@ -1,0 +1,7 @@
+.adm .adm-coupon-form { margin-bottom: 20px; padding: 20px; }
+.adm .adm-coupon-form h2 { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 500; }
+.adm .adm-coupon-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.adm .adm-coupon-active { display: flex; align-items: center; gap: 8px; align-self: end; padding-bottom: 12px; }
+.adm .adm-coupon-active input { accent-color: var(--ink); }
+@media (max-width: 900px) { .adm .adm-coupon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .adm .adm-coupon-grid { grid-template-columns: 1fr; } }
