@@ -67,7 +67,7 @@ export default function AdminOrders({ returnsOnly = false }) {
                 <td>{o.customer?.name}<small className="adm-cell-sub">{o.customer?.email}</small></td>
                 <td>{o.items.reduce((sum, i) => sum + i.quantity, 0)}<small className="adm-cell-sub">{o.items.map((item) => `${item.name}${item.size ? ` · Size ${item.size}` : ""}`).join(", ")}</small></td>
                 <td>₹{o.total.toLocaleString("en-IN")}</td>
-                <td>{o.paymentStatus === "wallet_refunded" && (o.returnRequest?.status === "completed" || o.status === "Cancelled") ? "Refunded to wallet" : o.paymentStatus === "wallet_refunded" ? "Paid · return in progress" : o.paymentStatus === "paid" ? (o.paymentMethod === "wallet" ? "Paid · Wallet" : "Paid") : o.paymentMethod === "cod" ? "Cash on delivery" : "Payment pending"}</td>
+                <td>{o.paymentStatus === "wallet_refunded" && (o.returnRequest?.status === "completed" || o.status === "Cancelled") ? "Refunded to wallet" : o.paymentStatus === "wallet_refunded" ? "Paid · return in progress" : o.paymentStatus === "paid" ? (o.paymentMethod === "wallet" ? "Paid · Wallet" : "Paid") : o.paymentStatus === "failed" ? "Payment failed" : o.paymentMethod === "cod" ? "Cash on delivery" : "Payment pending"}</td>
                 <td><span className={`adm-pill ${o.status === "Delivered" ? "adm-pill--ok" : o.status === "Cancelled" ? "adm-pill--bad" : o.status === "Pending" ? "adm-pill--warn" : "adm-pill--muted"}`}>
                   {returnsOnly ? (o.returnRequest?.status || "—").replaceAll("_", " ") : o.status}
                 </span></td>

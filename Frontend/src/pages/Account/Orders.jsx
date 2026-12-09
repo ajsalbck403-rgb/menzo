@@ -18,7 +18,12 @@ const RETURN_STATUS_LABELS = {
   completed: "Return received and completed",
 };
 const ACTIVE_RETURN_STATUSES = ["requested", "accepted", "pickup_scheduled", "picked_up"];
-const displayedStatus = (order) => RETURN_STATUS_LABELS[order.returnRequest?.status] || order.status;
+const displayedStatus = (order) => {
+  if (order.paymentMethod === "razorpay" && ["pending", "failed"].includes(order.paymentStatus)) {
+    return order.paymentStatus === "failed" ? "Payment failed" : "Payment pending";
+  }
+  return RETURN_STATUS_LABELS[order.returnRequest?.status] || order.status;
+};
 
 export function Orders() {
   const { user, error } = useUser(); const [orders, setOrders] = useState([]); const [q, setQ] = useState(""); const [page, setPage] = useState(1); const [pages, setPages] = useState(1); const [params] = useSearchParams(); const [msg, setMsg] = useState(""); const [retryingId, setRetryingId] = useState("");
