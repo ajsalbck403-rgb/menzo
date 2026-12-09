@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Header, Footer } from "../../components/SiteChrome";
 import useUser from "../../hooks/useUser";
@@ -20,6 +20,7 @@ export default function CheckoutPage() {
   const [cart, setCart] = useState(null); const [quote, setQuote] = useState(null);
   const [wallet, setWallet] = useState({ balance: 0 });
   const [payment, setPayment] = useState("cod"); const [busy, setBusy] = useState(false); const [message, setMessage] = useState("");
+  const checkoutKeys = useRef({});
   const couponCode = sessionStorage.getItem("couponCode") || "";
   const changePayment = (method) => setPayment(method);
 
@@ -48,12 +49,14 @@ export default function CheckoutPage() {
     if (!addressId) { setMessage("Add a delivery address before placing your order."); return; }
     setBusy(true); setMessage("");
     try {
-      const keyStorage = `checkoutKey:${payment}`;
-      const key = sessionStorage.getItem(keyStorage) || crypto.randomUUID(); sessionStorage.setItem(keyStorage, key);
+      // Keep an idempotency key only for this checkout page visit. A failed
+      // payment followed by a new checkout must create a new order and payment.
+      const key = checkoutKeys.current[payment] || crypto.randomUUID();
+      checkoutKeys.current[payment] = key;
       const data = await api("/api/orders/checkout", { method: "POST", body: { addressId, paymentMethod: payment, idempotencyKey: key, couponCode } });
       if (data.order.paymentMethod !== payment) throw new Error("The saved checkout used a different payment method. Please try again.");
-      if (["cod", "wallet"].includes(data.order.paymentMethod)) { sessionStorage.removeItem(keyStorage); sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); return; }
-      if (data.order.paymentStatus === "paid") { sessionStorage.removeItem(keyStorage); sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); return; }
+      if (["cod", "wallet"].includes(data.order.paymentMethod)) { sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); return; }
+      if (data.order.paymentStatus === "paid") { sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); return; }
       if (!data.razorpayOrder || !Number.isFinite(Number(data.razorpayOrder.amount)) || !data.razorpayOrder.id) {
         throw new Error("We could not start this payment. Open My Orders to retry the payment for this order.");
       }
@@ -63,7 +66,7 @@ export default function CheckoutPage() {
         description: `Order ${data.order.orderId}`, order_id: data.razorpayOrder.id,
         prefill: { name: user.name, email: user.email },
         handler: async (response) => {
-          try { await api(`/api/orders/${data.order._id}/verify-payment`, { method: "POST", body: response }); sessionStorage.removeItem(keyStorage); sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); }
+          try { await api(`/api/orders/${data.order._id}/verify-payment`, { method: "POST", body: response }); sessionStorage.removeItem("couponCode"); navigate(`/orders/${data.order._id}?result=success`); }
           catch (e) { navigate(`/orders/${data.order._id}?result=failure&message=${encodeURIComponent(e.message)}`); }
         },
         modal: { ondismiss: () => { setBusy(false); navigate(`/orders/${data.order._id}?result=failure&message=${encodeURIComponent("Payment was not completed. You can retry it from this order.")}`); } },
