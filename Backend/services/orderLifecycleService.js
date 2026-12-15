@@ -47,20 +47,17 @@ async function cancelCustomerOrder({ orderId, customerId, reason, customer }) {
   }
 }
 
-async function requestOrderReturn({ orderId, customerId, reason }) {
+async function requestOrderReturn({ orderId, customerId, reason, itemIndexes }) {
   const order = await Order.findOne({ _id: orderId, user: customerId });
   if (!order) throw lifecycleError(404, "Order not found.");
   if (order.status !== "Delivered" || order.returnRequest.status !== "none") throw lifecycleError(409, "This order is not eligible for a return request.");
-  order.returnRequest = { reason: reason.slice(0, 500), status: "requested", requestedAt: new Date() };
+  const selectedIndexes = itemIndexes?.length ? [...new Set(itemIndexes)] : order.items.map((_, index) => index);
+  if (!selectedIndexes.length || selectedIndexes.some((index) => index < 0 || index >= order.items.length)) throw lifecycleError(400, "Choose valid products from this order.");
+  const selectedItems = selectedIndexes.map((index) => order.items[index]).map((item) => ({ product: item.product, name: item.name, image: item.image, size: item.size || "", color: item.color || "", variantId: item.variantId || "", unitPrice: item.unitPrice, quantity: item.quantity, lineTotal: item.lineTotal }));
+  order.returnRequest = { reason: reason.slice(0, 500), items: selectedItems, status: "requested", requestedAt: new Date() };
   await order.save();
-  await createAdminNotification({
-    eventKey: `return-request:${order._id}`,
-    type: "return",
-    title: "Return request received",
-    message: `${order.customer?.name || "A customer"} requested a return for order ${order.orderId}.`,
-    href: `/admin/orders/${order._id}`,
-    order: order._id,
-  }).catch((error) => console.error("Could not create admin return notification:", error));
+  const itemLabel = selectedItems.length === order.items.length ? "all products" : selectedItems.map((item) => item.name).join(", ");
+  await createAdminNotification({ eventKey: `return-request:${order._id}`, type: "return", title: "Return request received", message: `${order.customer?.name || "A customer"} requested a return for ${itemLabel} on order ${order.orderId}.`, href: `/admin/orders/${order._id}`, order: order._id }).catch((error) => console.error("Could not create admin return notification:", error));
   return order;
 }
 

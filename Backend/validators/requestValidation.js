@@ -64,7 +64,7 @@ const schemas = {
     couponCode: z.string().trim().max(30, "Coupon code is too long.").optional().default(""),
   }),
   cancelOrder: z.object({ reason: z.string().trim().max(500, "Cancellation reason can be up to 500 characters.").optional().default("") }),
-  returnOrder: z.object({ reason: z.string().trim().min(1, "A return reason is required.").max(500, "Return reason can be up to 500 characters.") }),
+  returnOrder: z.object({ reason: z.string().trim().min(1, "A return reason is required.").max(500, "Return reason can be up to 500 characters."), itemIndexes: z.array(z.number().int().nonnegative()).min(1, "Choose at least one product to return.").max(100, "Too many products selected.").optional() }),
   inventoryAdjustment: z.object({
     delta: z.number().int("Stock change must be a whole number.").min(-100000).max(100000).refine((value) => value !== 0, "Stock change cannot be zero."),
     variantId: z.string().trim().min(1, "Choose a product variant.").max(100, "Invalid product variant."),

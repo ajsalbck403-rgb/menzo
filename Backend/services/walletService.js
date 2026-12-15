@@ -24,8 +24,11 @@ async function creditReturnToWallet(order, session) {
   const idempotencyKey = `return-wallet:${order._id}`;
   let transaction = await WalletTransaction.findOne({ idempotencyKey }).session(session);
   let creditedNow = false;
-  // Return the paid product value; shipping is not part of the wallet credit.
-  const amount = round(Number(order.subtotal) - Number(order.discount || 0));
+  // Credit only selected products; allocate the order discount proportionally.
+  const returnedItems = order.returnRequest?.items?.length ? order.returnRequest.items : order.items;
+  const returnedSubtotal = returnedItems.reduce((sum, item) => sum + Number(item.lineTotal ?? Number(item.unitPrice || 0) * Number(item.quantity || 0)), 0);
+  const discountShare = Number(order.subtotal) > 0 ? Number(order.discount || 0) * returnedSubtotal / Number(order.subtotal) : 0;
+  const amount = round(Math.max(0, returnedSubtotal - discountShare));
   const currentBalance = await walletLedgerBalance(order.user, session);
   if (!transaction) {
     if (order.paymentStatus !== "paid") throw requestError(409, "Only paid orders can be credited to the wallet.");
@@ -36,7 +39,7 @@ async function creditReturnToWallet(order, session) {
       order: order._id,
       type: "return_credit",
       amount,
-      description: `Return refund for order ${order.orderId}`,
+      description: `Return refund for order ${order.orderId} (${returnedItems.map((item) => item.name).join(", ")})`.slice(0, 240),
       idempotencyKey,
     }], { session });
     creditedNow = true;

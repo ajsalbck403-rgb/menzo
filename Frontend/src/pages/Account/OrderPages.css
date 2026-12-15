@@ -66,6 +66,10 @@
 .order-action label { display:grid;gap:7px;font-size:12px }
 .order-action input,.order-action textarea { width:100%;padding:10px 12px;border:1px solid var(--line);font:inherit }
 .order-action textarea { min-height:94px;resize:vertical }
+.order-return-choices { display:grid;gap:8px;margin:4px 0 8px }
+.order-return-choice { display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px;border:1px solid var(--line);background:#fff }
+.order-return-choice > span { font-size:13px }
+@media(max-width:600px){.order-return-choice{align-items:stretch;flex-direction:column}.order-return-choice .shop-btn{width:100%}}
 .order-cancel-btn { color:#a63d2f;border-color:#a63d2f }
 .invoice-link,.orders-back { display:inline-block;padding:0;border:0;background:none;color:inherit;text-decoration:underline;font:inherit;text-align:left }
 .orders-back { margin-top:28px }

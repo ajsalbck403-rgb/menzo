@@ -124,7 +124,7 @@ async function requestReturn(req, res) {
   const validation = validateBody(schemas.returnOrder, req.body);
   if (!validation.success) return fail(res, 400, validation.message);
   try {
-    const order = await requestOrderReturn({ orderId: req.params.id, customerId: userId(req), reason: validation.data.reason });
+    const order = await requestOrderReturn({ orderId: req.params.id, customerId: userId(req), reason: validation.data.reason, itemIndexes: validation.data.itemIndexes });
     return res.json({ order });
   } catch (error) {
     return fail(res, error.status || 500, error.message || "Could not request a return.");

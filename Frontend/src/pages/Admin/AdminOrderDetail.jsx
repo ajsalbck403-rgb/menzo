@@ -114,6 +114,7 @@ export default function AdminOrderDetail() {
         <strong>Customer reason</strong>
         <span>{order.returnRequest.reason || "No reason provided."}</span>
       </p>
+      <div className="adm-return-items"><strong>Products requested for return</strong><ul>{(order.returnRequest.items?.length ? order.returnRequest.items : order.items).map((item, index) => <li key={`${item.product}-${item.variantId || index}`}>{item.name}{(item.size || item.color) ? ` · ${[item.size && `Size ${item.size}`, item.color && `Color ${item.color}`].filter(Boolean).join(" · ")}` : ""} · Qty {item.quantity}</li>)}</ul></div>
       {["accepted", "pickup_scheduled"].includes(returnStatus) && (
         <form className="adm-tracking" onSubmit={scheduleReturnPickup}>
           <h3>Courier pickup</h3>

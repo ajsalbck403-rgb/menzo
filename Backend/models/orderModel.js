@@ -20,6 +20,7 @@ const orderSchema = new mongoose.Schema({
   tracking: { courier: { type: String, default: "" }, number: { type: String, default: "" }, url: { type: String, default: "" } },
   returnRequest: {
     reason: String,
+    items: [{ product: mongoose.Schema.Types.ObjectId, name: String, image: String, size: { type: String, default: "" }, color: { type: String, default: "" }, variantId: { type: String, default: "" }, unitPrice: Number, quantity: Number, lineTotal: Number }],
     status: { type: String, enum: ["none", "requested", "accepted", "pickup_scheduled", "picked_up", "rejected", "completed"], default: "none" },
     requestedAt: Date,
     reviewedAt: Date,

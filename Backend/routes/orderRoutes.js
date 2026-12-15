@@ -193,9 +193,10 @@ router.patch("/admin/:id/return", requireAdmin, async (req, res) => {
     });
   } catch (e) { return fail(res, e.status || 500, e.message || "Could not update return request."); }
   finally { await session.endSession(); }
+  const returnedProductNames = order.returnRequest.items?.length ? order.returnRequest.items.map((item) => item.name).join(", ") : "the products";
   const message = decision === "accepted"
-    ? `Your return for order ${order.orderId} is approved. The courier pickup will be scheduled next. Your wallet will be credited after the return is received and completed.`
-    : `Your return request for order ${order.orderId} was not approved.`;
+    ? `Your return for ${returnedProductNames} on order ${order.orderId} is approved. The courier pickup will be scheduled next. Your wallet will be credited after the return is received and completed.`
+    : `Your return request for ${returnedProductNames} on order ${order.orderId} was not approved.`;
   await Notification.create({ user: order.user, type: "order", title: decision === "accepted" ? "Return approved" : "Return request update", message }).catch((error) => console.error("Could not notify customer about return decision:", error));
   res.json({ order });
 });
@@ -211,7 +212,7 @@ router.patch("/admin/:id/return/pickup", requireAdmin, async (req, res) => {
   order.returnRequest.status = "pickup_scheduled";
   order.returnRequest.pickupScheduledAt ||= new Date();
   await order.save();
-  if (changed) await Notification.create({ user: order.user, type: "order", title: "Return pickup scheduled", message: `A courier pickup for your return on order ${order.orderId} has been scheduled${number ? ` · Tracking ID ${number}` : ""}. Open My Orders to track the pickup.` }).catch((error) => console.error("Could not notify customer about return pickup:", error));
+  if (changed) await Notification.create({ user: order.user, type: "order", title: "Return pickup scheduled", message: `A courier pickup for ${order.returnRequest.items?.map((item) => item.name).join(", ") || "your return"} on order ${order.orderId} has been scheduled${number ? ` · Tracking ID ${number}` : ""}. Open My Orders to track the pickup.` }).catch((error) => console.error("Could not notify customer about return pickup:", error));
   res.json({ order });
 });
 router.patch("/admin/:id/return/picked-up", requireAdmin, async (req, res) => {
@@ -232,19 +233,24 @@ router.post("/admin/:id/return/complete", requireAdmin, async (req, res) => {
       order = await Order.findById(req.params.id).session(session);
       if (!order) throw Object.assign(new Error("Order not found."), { status: 404 });
       // A retry after a successful completion must not restore stock twice.
-      if (order.returnRequest.status === "completed" && !order.stockAdjusted) return;
+      if (order.returnRequest.status === "completed") return;
       if (order.returnRequest.status !== "picked_up" || !order.stockAdjusted) {
         throw Object.assign(new Error("Mark the parcel picked up before completing the return."), { status: 409 });
       }
       await creditReturnToWallet(order, session);
-      for (const item of order.items) {
+      const returnItems = order.returnRequest.items?.length ? order.returnRequest.items : order.items;
+      for (let index = 0; index < returnItems.length; index += 1) {
+        const item = returnItems[index];
         const before = await Product.findOneAndUpdate({ _id: item.product, variants: { $elemMatch: { _id: item.variantId } } }, { $inc: { stock: item.quantity, "variants.$.stock": item.quantity } }, { new: false, session });
         if (!before) throw Object.assign(new Error(`${item.name} could not be returned to inventory.`), { status: 409 });
         const oldVariant = before.variants.find((variant) => String(variant._id) === item.variantId);
-        const returnKey = `return:${order._id}:${item.product}:${item.variantId}`;
+        const returnKey = `return:${order._id}:${item.product}:${item.variantId}:${index}`;
         await StockMovement.updateOne({ idempotencyKey: returnKey }, { $setOnInsert: { product: item.product, variantId: item.variantId, order: order._id, quantity: item.quantity, previousQuantity: oldVariant.stock, updatedQuantity: oldVariant.stock + item.quantity, type: "return", idempotencyKey: returnKey, note: "Returned item received.", actor: { user: req.admin?._id || null, name: req.admin?.name || req.admin?.email || "Admin", email: req.admin?.email || "", role: "admin" } } }, { upsert: true, session });
       }
-      order.stockAdjusted = false;
+      const orderItemKeys = order.items.map((item) => `${item.product}:${item.variantId || ""}:${item.quantity}`).sort();
+      const returnItemKeys = returnItems.map((item) => `${item.product}:${item.variantId || ""}:${item.quantity}`).sort();
+      const returnedAllItems = returnItemKeys.length === orderItemKeys.length && returnItemKeys.every((key, index) => key === orderItemKeys[index]);
+      if (returnedAllItems) order.stockAdjusted = false;
       order.returnRequest.status = "completed";
       order.returnRequest.reviewedAt = new Date();
       await order.save({ session });
