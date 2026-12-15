@@ -7,6 +7,12 @@ import "./AdminUI.css";
 import "./AdminOrders.css";
 
 const STATUSES = ["Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
+const returnAmount = (order) => {
+  const items = order.returnRequest?.items?.length ? order.returnRequest.items : order.items;
+  const subtotal = items.reduce((sum, item) => sum + Number(item.lineTotal ?? Number(item.unitPrice || 0) * Number(item.quantity || 0)), 0);
+  const discountShare = Number(order.subtotal) > 0 ? Number(order.discount || 0) * subtotal / Number(order.subtotal) : 0;
+  return Math.max(0, Math.round((subtotal - discountShare) * 100) / 100);
+};
 
 export default function AdminOrders({ returnsOnly = false }) {
   const { admin, error } = useAdmin();
@@ -66,7 +72,7 @@ export default function AdminOrders({ returnsOnly = false }) {
                 <td><strong>{o.orderId}</strong><small className="adm-cell-sub">{new Date(o.createdAt).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}{returnsOnly && o.returnRequest?.reason ? ` · ${o.returnRequest.reason}` : ""}</small></td>
                 <td>{o.customer?.name}<small className="adm-cell-sub">{o.customer?.email}</small></td>
                 <td>{(returnsOnly && o.returnRequest?.items?.length ? o.returnRequest.items : o.items).reduce((sum, item) => sum + item.quantity, 0)}<small className="adm-cell-sub">{(returnsOnly && o.returnRequest?.items?.length ? o.returnRequest.items : o.items).map((item) => `${item.name}${item.size ? ` · Size ${item.size}` : ""}`).join(", ")}</small></td>
-                <td>₹{o.total.toLocaleString("en-IN")}</td>
+                <td>₹{(returnsOnly ? returnAmount(o) : o.total).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                 <td>{o.paymentStatus === "wallet_refunded" && (o.returnRequest?.status === "completed" || o.status === "Cancelled") ? "Refunded to wallet" : o.paymentStatus === "wallet_refunded" ? "Paid · return in progress" : o.paymentStatus === "paid" ? (o.paymentMethod === "wallet" ? "Paid · Wallet" : "Paid") : o.paymentStatus === "failed" ? "Payment failed" : o.paymentMethod === "cod" ? "Cash on delivery" : "Payment pending"}</td>
                 <td><span className={`adm-pill ${o.status === "Delivered" ? "adm-pill--ok" : o.status === "Cancelled" ? "adm-pill--bad" : o.status === "Pending" ? "adm-pill--warn" : "adm-pill--muted"}`}>
                   {returnsOnly ? (o.returnRequest?.status || "—").replaceAll("_", " ") : o.status}

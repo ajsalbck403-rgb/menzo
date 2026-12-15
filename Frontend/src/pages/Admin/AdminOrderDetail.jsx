@@ -8,6 +8,13 @@ import "./AdminUI.css";
 import "./AdminOrders.css";
 
 const STATUSES = ["Pending", "Confirmed", "Shipped", "Out for Delivery", "Delivered", "Cancelled"];
+const getReturnItems = (order) => order.returnRequest?.items?.length ? order.returnRequest.items : order.items;
+const getReturnSubtotal = (order) => getReturnItems(order).reduce((sum, item) => sum + Number(item.lineTotal ?? Number(item.unitPrice || 0) * Number(item.quantity || 0)), 0);
+const getReturnWalletCredit = (order) => {
+  const subtotal = getReturnSubtotal(order);
+  const discountShare = Number(order.subtotal) > 0 ? Number(order.discount || 0) * subtotal / Number(order.subtotal) : 0;
+  return Math.max(0, Math.round((subtotal - discountShare) * 100) / 100);
+};
 
 export default function AdminOrderDetail() {
   const { id } = useParams();
@@ -114,7 +121,7 @@ export default function AdminOrderDetail() {
         <strong>Customer reason</strong>
         <span>{order.returnRequest.reason || "No reason provided."}</span>
       </p>
-      <div className="adm-return-items"><strong>Products requested for return</strong><ul>{(order.returnRequest.items?.length ? order.returnRequest.items : order.items).map((item, index) => <li key={`${item.product}-${item.variantId || index}`}>{item.name}{(item.size || item.color) ? ` · ${[item.size && `Size ${item.size}`, item.color && `Color ${item.color}`].filter(Boolean).join(" · ")}` : ""} · Qty {item.quantity}</li>)}</ul></div>
+      <div className="adm-return-items"><strong>Products requested for return</strong><ul>{getReturnItems(order).map((item, index) => <li key={`${item.product}-${item.variantId || index}`}>{item.name}{(item.size || item.color) ? ` · ${[item.size && `Size ${item.size}`, item.color && `Color ${item.color}`].filter(Boolean).join(" · ")}` : ""} · Qty {item.quantity} · {rupees(item.lineTotal ?? Number(item.unitPrice || 0) * Number(item.quantity || 0))}</li>)}</ul><p><strong>Expected wallet credit</strong><span>{rupees(getReturnWalletCredit(order))}</span></p></div>
       {["accepted", "pickup_scheduled"].includes(returnStatus) && (
         <form className="adm-tracking" onSubmit={scheduleReturnPickup}>
           <h3>Courier pickup</h3>
