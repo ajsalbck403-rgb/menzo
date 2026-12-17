@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Order = require("../models/orderModel");
 const { reserveOrderStock } = require("./orderInventoryService");
+const { creditCancelledRazorpayOrderToWallet } = require("./walletService");
 const { createAdminNotification } = require("./adminNotificationService");
 
 const requestError = (status, message) => Object.assign(new Error(message), { status });
@@ -8,7 +9,6 @@ const requestError = (status, message) => Object.assign(new Error(message), { st
 async function recordVerifiedPayment(orderId, razorpayOrderId, razorpayPaymentId) {
   const session = await mongoose.startSession();
   let order;
-  let paymentNeedsRefund = false;
   try {
     try {
       await session.withTransaction(async () => {
@@ -22,9 +22,9 @@ async function recordVerifiedPayment(orderId, razorpayOrderId, razorpayPaymentId
         if (current.status === "Cancelled") {
           current.paymentStatus = "refund_pending";
           current.payments.push({ providerOrderId: razorpayOrderId, providerPaymentId: razorpayPaymentId, status: "captured" });
+          await creditCancelledRazorpayOrderToWallet(current, session);
           await current.save({ session });
           order = current;
-          paymentNeedsRefund = true;
           return;
         }
         if (current.status !== "Pending" || !["pending", "failed"].includes(current.paymentStatus)) {
@@ -50,12 +50,12 @@ async function recordVerifiedPayment(orderId, razorpayOrderId, razorpayPaymentId
         current.paymentStatus = "refund_pending";
         current.cancelReason ||= "Payment captured but stock could not be allocated.";
         current.payments.push({ providerOrderId: razorpayOrderId, providerPaymentId: razorpayPaymentId, status: "captured" });
+        await creditCancelledRazorpayOrderToWallet(current, session);
         await current.save({ session });
         order = current;
-        paymentNeedsRefund = true;
       });
     }
-    if (!paymentNeedsRefund && order?.paymentStatus === "paid") {
+    if (order?.paymentStatus === "paid") {
       await createAdminNotification({
         eventKey: `order-placed:${order._id}`,
         type: "order",
@@ -65,7 +65,7 @@ async function recordVerifiedPayment(orderId, razorpayOrderId, razorpayPaymentId
         order: order._id,
       }).catch((error) => console.error("Could not create admin payment notification:", error));
     }
-    return { order, paymentNeedsRefund };
+    return { order };
   } finally {
     await session.endSession();
   }

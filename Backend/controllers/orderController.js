@@ -67,7 +67,6 @@ async function verifyPayment(req, res) {
     if (!attempt) return fail(res, 400, "Payment attempt could not be matched to this order.");
     await verifyCapturedPayment({ orderId: razorpay_order_id, paymentId: razorpay_payment_id, signature: razorpay_signature, expectedAmount: order.total });
     const result = await recordVerifiedPayment(order._id, razorpay_order_id, razorpay_payment_id);
-    if (result.paymentNeedsRefund) return fail(res, 409, "Payment was captured, but stock could not be reserved. The order is cancelled and the refund is pending admin review.");
     return res.json({ order: result.order });
   } catch (error) {
     return fail(res, error.status || 500, error.status ? error.message : "Could not verify payment.");

@@ -2,22 +2,18 @@ const express = require("express");
 const mongoose = require("mongoose");
 const PDFDocument = require("pdfkit");
 const Order = require("../models/orderModel");
-const User = require("../models/userModel");
 const Product = require("../models/productModel");
 const Category = require("../models/categoryModel");
 const StockMovement = require("../models/stockMovementModel");
 const Notification = require("../models/notificationModel");
-const WalletTransaction = require("../models/walletTransactionModel");
 const requireAuth = require("../middleware/authMiddleware");
 const requireAdmin = require("../middleware/adminMiddleware");
 const { getVariants, getVariantById } = require("../utils/productRules");
 const { schemas, validateBody } = require("../validators/requestValidation");
-const { walletLedgerBalance, creditReturnToWallet, refundWalletPurchase } = require("../services/walletService");
-const { roundMoney } = require("../utils/money");
+const { creditReturnToWallet, refundWalletPurchase, creditCancelledRazorpayOrderToWallet } = require("../services/walletService");
 const controller = require("../controllers/orderController");
 
 const router = express.Router();
-const round = roundMoney;
 const fail = (res, status, message) => res.status(status).json({ error: { message } });
 const userId = (req) => req.user._id || req.user.id;
 
@@ -278,29 +274,8 @@ router.post("/admin/:id/refund", requireAdmin, async (req, res) => {
       if (order.status !== "Cancelled") throw Object.assign(new Error("Cancel the order before issuing its refund."), { status: 409 });
       if (order.paymentStatus === "wallet_refunded") return;
       if (order.paymentStatus !== "refund_pending") throw Object.assign(new Error("No pending online refund is available for this order."), { status: 409 });
-
-      const captured = order.payments.some((payment) => payment.status === "captured" && payment.providerPaymentId);
-      if (!captured) throw Object.assign(new Error("Verified captured payment record not found."), { status: 409 });
-
-      const idempotencyKey = `online-wallet-refund:${order._id}`;
-      let transaction = await WalletTransaction.findOne({ idempotencyKey }).session(session);
-      if (!transaction) {
-        const balance = await walletLedgerBalance(order.user, session);
-        const amount = round(order.total);
-        const updatedUser = await User.updateOne({ _id: order.user }, { $set: { walletBalance: round(balance + amount) } }, { session });
-        if (updatedUser.modifiedCount !== 1) throw Object.assign(new Error("Customer account not found."), { status: 404 });
-        [transaction] = await WalletTransaction.create([{
-          user: order.user,
-          order: order._id,
-          type: "wallet_refund",
-          amount,
-          description: `Online payment refund for cancelled order ${order.orderId}`,
-          idempotencyKey,
-        }], { session });
-        creditedNow = true;
-      }
-      order.paymentStatus = "wallet_refunded";
-      order.refundClaimedAt = undefined;
+      const credit = await creditCancelledRazorpayOrderToWallet(order, session);
+      creditedNow = credit.creditedNow;
       await order.save({ session });
     });
 

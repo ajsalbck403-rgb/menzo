@@ -2,7 +2,7 @@ const mongoose = require("mongoose");
 const Order = require("../models/orderModel");
 const Product = require("../models/productModel");
 const StockMovement = require("../models/stockMovementModel");
-const { refundWalletPurchase } = require("./walletService");
+const { refundWalletPurchase, creditCancelledRazorpayOrderToWallet } = require("./walletService");
 const { getVariants, getVariantById } = require("../utils/productRules");
 const { createAdminNotification } = require("./adminNotificationService");
 
@@ -36,9 +36,9 @@ async function cancelCustomerOrder({ orderId, customerId, reason, customer }) {
       }
       order.status = "Cancelled";
       order.cancelReason = reason;
-      if (order.paymentMethod === "razorpay" && order.paymentStatus === "paid") order.paymentStatus = "refund_pending";
+      if (order.paymentMethod === "razorpay" && order.paymentStatus === "paid") await creditCancelledRazorpayOrderToWallet(order, session);
+      else if (order.paymentMethod === "wallet" && order.paymentStatus === "paid") await refundWalletPurchase(order, session);
       else if (["pending", "failed"].includes(order.paymentStatus)) order.paymentStatus = "cancelled";
-      if (order.paymentMethod === "wallet" && order.paymentStatus === "paid") await refundWalletPurchase(order, session);
       await order.save({ session });
     });
     return order;
@@ -103,12 +103,12 @@ async function updateAdminOrderStatus({ orderId, status, admin }) {
         }
         order.stockAdjusted = false;
       }
+      order.status = status;
       if (status === "Cancelled") {
         if (order.paymentMethod === "wallet" && order.paymentStatus === "paid") await refundWalletPurchase(order, session);
-        else if (order.paymentMethod === "razorpay" && order.paymentStatus === "paid") order.paymentStatus = "refund_pending";
+        else if (order.paymentMethod === "razorpay" && order.paymentStatus === "paid") await creditCancelledRazorpayOrderToWallet(order, session);
         else if (["pending", "failed"].includes(order.paymentStatus)) order.paymentStatus = "cancelled";
       }
-      order.status = status;
       await order.save({ session });
       if (order.status === "Delivered" && order.paymentMethod === "cod") {
         order.paymentStatus = "paid";

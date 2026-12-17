@@ -61,7 +61,7 @@ export function Orders() {
 }
 
 function downloadInvoice(id, orderId, setMsg) {
-  const base = import.meta.env.VITE_API_URL || "http://localhost:5000";
+  const base = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? "http://localhost:5000" : window.location.origin);
   fetch(`${base}/api/orders/${id}/invoice`, { credentials: "include" }).then(async (res) => { if (!res.ok) throw new Error("Could not download invoice."); const blob = await res.blob(); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = `MENZO-${orderId}-invoice.pdf`; a.click(); window.setTimeout(() => URL.revokeObjectURL(url), 1000); }).catch((e) => setMsg(e.message));
 }
 

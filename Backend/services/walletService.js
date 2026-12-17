@@ -57,6 +57,34 @@ async function creditReturnToWallet(order, session) {
   return { transaction, creditedNow };
 }
 
+async function creditCancelledRazorpayOrderToWallet(order, session) {
+  if (order.paymentMethod !== "razorpay" || order.status !== "Cancelled") throw requestError(409, "Only cancelled Razorpay orders can be credited here.");
+  if (!order.payments?.some((payment) => payment.status === "captured" && payment.providerPaymentId)) throw requestError(409, "Verified captured payment record not found.");
+
+  const idempotencyKey = `online-wallet-refund:${order._id}`;
+  let transaction = await WalletTransaction.findOne({ idempotencyKey }).session(session);
+  let creditedNow = false;
+  if (!transaction) {
+    if (!["paid", "refund_pending"].includes(order.paymentStatus)) throw requestError(409, "This order has no verified payment available to refund.");
+    const currentBalance = await walletLedgerBalance(order.user, session);
+    const amount = round(Number(order.total));
+    const updatedUser = await User.updateOne({ _id: order.user }, { $set: { walletBalance: round(currentBalance + amount) } }, { session });
+    if (updatedUser.modifiedCount !== 1) throw requestError(404, "Customer account not found.");
+    [transaction] = await WalletTransaction.create([{
+      user: order.user,
+      order: order._id,
+      type: "wallet_refund",
+      amount,
+      description: `Online payment refund for cancelled order ${order.orderId}`,
+      idempotencyKey,
+    }], { session });
+    creditedNow = true;
+  }
+  order.paymentStatus = "wallet_refunded";
+  order.refundClaimedAt = undefined;
+  return { transaction, amount: transaction.amount, creditedNow };
+}
+
 async function refundWalletPurchase(order, session) {
   const idempotencyKey = `wallet-cancel:${order._id}`;
   const existing = await WalletTransaction.findOne({ idempotencyKey }).session(session);
@@ -76,4 +104,4 @@ async function refundWalletPurchase(order, session) {
   order.paymentStatus = "wallet_refunded";
 }
 
-module.exports = { walletLedgerBalance, creditReturnToWallet, refundWalletPurchase };
+module.exports = { walletLedgerBalance, creditReturnToWallet, refundWalletPurchase, creditCancelledRazorpayOrderToWallet };
